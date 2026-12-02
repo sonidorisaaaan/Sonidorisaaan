@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141517">
+<title>マイキャラアーカイブ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#141517;--panel:#1d1f23;--line:#33363c;--text:#eceae4;--sub:#9a9ca3;--accent:#7ee0c3;--c:var(--accent)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--text);font-family:"Zen Kaku Gothic New",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-x:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--c);outline-offset:2px}
+.view{display:none;min-height:100%}.view.on{display:block}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#141517ee;backdrop-filter:blur(8px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;padding:14px 4px;font-size:13px;color:var(--sub)}
+nav button.on{color:var(--c);box-shadow:inset 0 2px var(--c)}
+main{padding-bottom:70px}
+
+/* SELECT */
+#select{position:relative;height:100vh;height:100dvh;overflow:hidden;padding-bottom:60px}
+.bgname{position:absolute;left:-2vw;top:8%;font:25vw/0.9 "Bebas Neue",sans-serif;color:var(--c);opacity:.13;white-space:nowrap;pointer-events:none;transition:color .4s}
+.stage{position:absolute;inset:0 0 60px;display:flex;align-items:flex-end;justify-content:center;touch-action:pan-y}
+.stage img,.ph{max-height:78%;max-width:92%;filter:drop-shadow(0 18px 24px #0009);transition:opacity .25s,transform .25s}
+.ph{aspect-ratio:3/5;height:70%;display:grid;place-items:center;font:900 30vw/1 "Zen Kaku Gothic New";color:var(--c);background:linear-gradient(#ffffff0a,#ffffff00);border:1px dashed var(--c);border-radius:6px}
+.out{opacity:0;transform:translateX(var(--dx,30px))}
+.plate{position:absolute;left:16px;right:16px;bottom:76px;padding:14px 16px;background:#141517cc;backdrop-filter:blur(6px);border-left:4px solid var(--c)}
+.plate small{color:var(--sub);font-size:12px}
+.plate h2{font-size:26px;font-weight:900;margin:2px 0 4px}
+.plate p{font-size:14px;color:#d6d4cd}
+.plate button{margin-top:10px;padding:8px 18px;border:1px solid var(--c);color:var(--c);border-radius:99px;font-size:14px}
+.arrow{position:absolute;top:45%;padding:14px;font-size:26px;color:var(--sub);z-index:2}
+.arrow.l{left:0}.arrow.r{right:0}
+.dots{position:absolute;top:16px;left:0;right:0;display:flex;justify-content:center;gap:8px}
+.dots i{width:22px;height:4px;background:var(--line);transition:.3s}.dots i.on{background:var(--c);width:36px}
+
+/* LIST */
+.wrap{padding:20px 16px 90px;max-width:900px;margin:0 auto}
+h1{font-size:24px;font-weight:900;margin-bottom:14px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+input[type=search]{flex:1 1 160px;padding:10px 14px;border-radius:99px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:16px}
+.chip{padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:13px;color:var(--sub)}
+.chip.on{background:var(--accent);color:#111;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);text-align:left;overflow:hidden}
+.card .th{aspect-ratio:3/4;display:grid;place-items:center;font:900 54px "Zen Kaku Gothic New";color:var(--c);opacity:.9;background:#ffffff06}
+.card .th img{width:100%;height:100%;object-fit:cover;object-position:top}
+.card div.t{padding:10px 12px}
+.card b{display:block;font-size:15px}.card span{font-size:12px;color:var(--sub)}
+.empty{color:var(--sub);padding:40px 0;text-align:center}
+
+/* PROFILE */
+#prof{position:fixed;inset:0;background:var(--bg);z-index:10;overflow-y:auto;transform:translateY(100%);transition:transform .35s;padding-bottom:40px}
+#prof.on{transform:none}
+.hero{position:relative;height:46vh;min-height:280px;overflow:hidden;background:linear-gradient(var(--c),transparent 160%)}
+.hero img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:100%;filter:drop-shadow(0 10px 18px #0007)}
+.hero .ph{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:90%;font-size:90px;color:#111;border-color:#1118;background:none}
+.close{position:absolute;top:calc(env(safe-area-inset-top) + 10px);right:12px;width:40px;height:40px;border-radius:50%;background:#141517cc;font-size:20px;z-index:2}
+.head{padding:16px 20px 0}
+.head small{color:var(--c);font-size:13px}
+.head h2{font-size:30px;font-weight:900}
+.head p{color:var(--sub);margin-top:4px}
+.tabs{display:flex;margin:16px 0 0;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:3}
+.tabs button{flex:1;padding:12px 2px;color:var(--sub);font-size:14px}
+.tabs button.on{color:var(--c);box-shadow:inset 0 -2px var(--c)}
+.pane{display:none;padding:20px}.pane.on{display:block}
+dl{display:grid;grid-template-columns:90px 1fr;gap:10px 12px;font-size:15px}
+dt{color:var(--sub)}
+.story{line-height:1.9;font-size:15px;max-width:60ch;white-space:pre-wrap}
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:8px}.gal img{width:100%;border:1px solid var(--line)}
+.links a{display:block;padding:14px;border:1px solid var(--line);margin-bottom:8px;color:var(--text);text-decoration:none}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}.tagrow span{font-size:12px;padding:3px 10px;border:1px solid var(--c);color:var(--c);border-radius:99px}
+.about p{line-height:1.9;margin-bottom:14px;color:#d6d4cd}
+.bars{display:grid;gap:12px;margin-bottom:20px}
+.bar b{display:flex;justify-content:space-between;font-size:14px;margin-bottom:4px}
+.bar b span{color:var(--sub);font-weight:400}
+.bar i{display:block;height:8px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar i u{display:block;height:100%;background:var(--c);transition:width .5s}
+.abil{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
+.abil div{border:1px solid var(--line);padding:8px 4px;text-align:center}
+.abil small{display:block;color:var(--sub);font-size:11px}.abil b{font-size:18px}
+.skills{display:grid;grid-template-columns:1fr auto;gap:6px 14px;font-size:14px;margin-bottom:20px}
+.skills span:nth-child(even){color:var(--c);font-weight:700}
+.sync{font-size:12px;color:var(--sub);margin-bottom:12px}
+.btnlink{display:inline-block;padding:10px 18px;border:1px solid var(--c);color:var(--c);border-radius:99px;text-decoration:none;font-size:14px}
+.ed{margin-top:24px;border-top:1px solid var(--line);padding-top:14px}
+.ed summary{cursor:pointer;color:var(--sub);font-size:14px;margin-bottom:10px}
+.ed textarea{width:100%;padding:10px;border:1px solid var(--line);background:var(--panel);color:var(--text);font:inherit;font-size:16px;border-radius:6px;margin-bottom:10px}
+.ed .row{display:flex;gap:8px;flex-wrap:wrap}
+[hidden]{display:none!important}
+.say{position:absolute;left:20px;right:20px;bottom:228px;max-width:420px;margin:0 auto;padding:12px 16px;background:#141517d9;border:1px solid var(--c);border-radius:14px;font-size:15px;line-height:1.6;opacity:0;transform:translateY(8px);transition:.3s;pointer-events:none;z-index:3}
+.say.on{opacity:1;transform:none}
+.edbtn{position:absolute;top:calc(env(safe-area-inset-top) + 10px);left:12px;padding:9px 16px;border-radius:99px;background:#141517cc;border:1px solid var(--c);color:var(--c);font-size:14px;z-index:2}
+#ed{position:fixed;inset:0;background:var(--bg);z-index:20;overflow-y:auto;display:none;padding:calc(env(safe-area-inset-top) + 16px) 16px 48px}
+#ed.on{display:block}
+#ed label{display:block;margin:16px 0 4px;font-size:13px;color:var(--sub)}
+#ed input,#ed textarea{width:100%;padding:10px 12px;background:var(--panel);border:1px solid var(--line);color:var(--text);font:inherit;font-size:16px;border-radius:6px;margin-bottom:6px}
+#ed textarea{min-height:110px}
+#ed input[type=color]{height:44px;padding:4px}
+.btn{padding:12px 20px;border-radius:99px;border:1px solid var(--c);color:var(--c);font-size:15px}
+.btn.fill{background:var(--c);color:#111}
+.btn.del{border-color:#e66;color:#e66}
+.row{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.hint{font-size:12px;color:var(--sub)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<main>
+  <section class="view on" id="select">
+    <div class="dots" id="dots"></div>
+    <div class="bgname" id="bgname"></div>
+    <button class="arrow l" id="prev" aria-label="前のキャラ">‹</button>
+    <button class="arrow r" id="next" aria-label="次のキャラ">›</button>
+    <div class="stage" id="stage"></div>
+    <div class="say" id="say" aria-live="polite"></div>
+    <div class="plate">
+      <small id="pKana"></small>
+      <h2 id="pName"></h2>
+      <p id="pCopy"></p>
+      <button id="pOpen">プロフィールを見る</button>
+    </div>
+  </section>
+
+  <section class="view" id="list">
+    <div class="wrap">
+      <h1>キャラ一覧</h1>
+      <div id="addWrap" style="margin-bottom:14px"></div>
+      <div class="tools">
+        <input type="search" id="q" placeholder="名前・タグで検索">
+        <div id="filters" class="tools" style="margin:0"></div>
+      </div>
+      <div class="grid" id="grid"></div>
+    </div>
+  </section>
+
+  <section class="view" id="about">
+    <div class="wrap about">
+      <h1>このサイトについて</h1>
+      <p>ここは自作キャラクターを保管するアーカイブです。</p>
+      <p>画像の無断転載・自作発言はご遠慮ください。二次創作は事前にルールを確認のうえ、お願いします。</p>
+      <div class="links" id="creatorLinks"></div>
+      <div id="owner" style="margin-top:28px"></div>
+    </div>
+  </section>
+</main>
+
+<div id="prof" role="dialog" aria-modal="true">
+  <button class="close" id="close" aria-label="閉じる">×</button>
+  <button class="edbtn" id="edBtn" hidden>編集</button>
+  <div class="hero" id="hero"></div>
+  <div class="head"><small id="hId"></small><h2 id="hName"></h2><p id="hCopy"></p></div>
+  <div class="tabs" id="tabs">
+    <button data-t="profile" class="on">プロフィール</button>
+    <button data-t="status">ステータス</button>
+    <button data-t="story">ストーリー</button>
+    <button data-t="gallery">ギャラリー</button>
+    <button data-t="links">リンク</button>
+  </div>
+  <div class="pane on" id="t-profile"></div>
+  <div class="pane" id="t-status"></div>
+  <div class="pane" id="t-story"><div class="story" id="storyText"></div></div>
+  <div class="pane" id="t-gallery"><div class="gal" id="galBox"></div></div>
+  <div class="pane links" id="t-links"></div>
+</div>
+
+<div id="ed"></div>
+
+<nav id="nav">
+  <button data-v="select" class="on">キャラ選択</button>
+  <button data-v="list">一覧</button>
+  <button data-v="about">案内</button>
+</nav>
+
+<script>
+/* ========== ここだけ編集すればキャラを追加できます ========== */
+const SITE = {
+  creatorLinks: [
+    { label: "X（Twitter）", url: "https://x.com/" }
+  ]
+};
+let CHARS = [
+  {
+    id: "sample1", name: "サンプル・ワン", kana: "SAMPLE ONE",
+    copy: "ここにキャッチコピーを書きます。",
+    color: "#7ee0c3",
+    image: "",                       // 例: "assets/sample1.png"（GIF/APNGも可）
+    tags: ["主人公", "公開中"],
+    profile: { "年齢": "17歳", "誕生日": "3月14日", "身長": "165cm", "所属": "○○学園", "好きなもの": "紅茶" },
+    iachara: {                       // いあきゃらの探索者データ（不要なら丸ごと削除）
+      url: "https://iachara.com/",   // 公開しているキャラシートのURLに差し替え
+      updated: "2026-11-27",
+      bars: { HP: [12, 12], MP: [10, 10], SAN: [55, 60] },       // [現在値, 最大値]
+      abilities: { STR: 10, CON: 12, POW: 10, DEX: 13, APP: 14, SIZ: 11, INT: 15, EDU: 16 },
+      skills: { "目星": 70, "図書館": 65, "聞き耳": 50 }        // 見せたい技能だけ書く
+    },
+    story: "ここに設定やエピソードを書きます。\n改行はそのまま反映されます。",
+    gallery: [],                     // 例: ["assets/sample1-a.png"]
+    lines: [                         // セリフ。when を付けると、その時間帯だけ出ます
+      { t: "今日もいい天気だね。" },
+      { t: "おなかすいたな…", when: "evening" },
+      { t: "もう少しだけ、起きててもいい？", when: "night" }
+    ],
+    greet: {},                       // 例: { morning: "おはよう！", night: "おやすみ。" }
+    links: [{ label: "作品ページ", url: "https://example.com" }]
+  },
+  {
+    id: "sample2", name: "サンプル・ツー", kana: "SAMPLE TWO",
+    copy: "二人目のキャラクター。",
+    color: "#ff9d6e",
+    image: "", tags: ["サブ"],
+    profile: { "年齢": "不明", "誕生日": "11月2日" },
+    story: "", gallery: [], links: []
+  },
+  {
+    id: "sample3", name: "サンプル・スリー", kana: "SAMPLE THREE",
+    copy: "三人目のキャラクター。",
+    color: "#a99bff",
+    image: "", tags: ["紹介のみ"],
+    profile: { "誕生日": "7月7日" },
+    story: "", gallery: [], links: []
+  }
+];
+/* ============================================================ */
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const EDIT = /[?&]edit\b/.test(location.search);
+let curId = null;
+let cur = 0, filter = "すべて";
+
+const art = (c, cls = "") => c.image
+  ? `<img class="${cls}" src="${esc(c.image)}" alt="${esc(c.name)}のイラスト">`
+  : `<div class="ph ${cls}">${esc(c.name[0])}</div>`;
+const setColor = c => document.documentElement.style.setProperty("--c", c.color);
+
+/* ---- views ---- */
+function show(v) {
+  document.querySelectorAll(".view").forEach(e => e.classList.toggle("on", e.id === v));
+  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  if (v === "select") setColor(CHARS[cur]); else document.documentElement.style.setProperty("--c", "var(--accent)");
+  scrollTo(0, 0);
+}
+$("#nav").onclick = e => { const b = e.target.closest("button"); if (b) { closeProf(); location.hash = ""; show(b.dataset.v); } };
+
+/* ---- select ---- */
+function render(dir = 0) {
+  const c = CHARS[cur];
+  setColor(c);
+  const st = $("#stage");
+  st.style.setProperty("--dx", dir * -30 + "px");
+  st.firstElementChild?.classList.add("out");
+  setTimeout(() => { st.innerHTML = art(c); }, dir ? 180 : 0);
+  $("#bgname").textContent = c.kana;
+  $("#pKana").textContent = c.kana;
+  $("#pName").textContent = c.name;
+  $("#pCopy").textContent = c.copy;
+  $("#dots").innerHTML = CHARS.map((_, i) => `<i class="${i === cur ? "on" : ""}"></i>`).join("");
+}
+const go = d => { cur = (cur + d + CHARS.length) % CHARS.length; render(d); say(greetOf(CHARS[cur])); };
+$("#prev").onclick = () => go(-1);
+$("#next").onclick = () => go(1);
+$("#pOpen").onclick = () => openProf(CHARS[cur].id);
+let sx = null;
+$("#stage").addEventListener("touchstart", e => sx = e.touches[0].clientX, { passive: true });
+$("#stage").addEventListener("touchend", e => {
+  if (sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx; sx = null;
+  if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+});
+addEventListener("keydown", e => {
+  if (e.key === "Escape") closeProf();
+  if (!$("#prof").classList.contains("on") && $("#select").classList.contains("on")) {
+    if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1);
+  }
+});
+
+/* ---- list ---- */
+function renderFilters() {
+  const tags = ["すべて", ...new Set(CHARS.flatMap(c => c.tags))];
+  $("#filters").innerHTML = tags.map(t => `<button class="chip ${t === filter ? "on" : ""}" data-t="${esc(t)}">${esc(t)}</button>`).join("");
+}
+$("#filters").onclick = e => { const b = e.target.closest(".chip"); if (b) { filter = b.dataset.t; renderFilters(); renderGrid(); } };
+$("#q").oninput = renderGrid;
+function renderGrid() {
+  const q = $("#q").value.trim().toLowerCase();
+  const list = CHARS.filter(c =>
+    (filter === "すべて" || c.tags.includes(filter)) &&
+    (!q || (c.name + c.kana + c.tags.join("")).toLowerCase().includes(q)));
+  $("#grid").innerHTML = list.length ? list.map(c => `
+    <button class="card" data-id="${c.id}" style="--c:${c.color}">
+      <div class="th">${c.image ? `<img src="${esc(c.image)}" alt="" loading="lazy">` : esc(c.name[0])}</div>
+      <div class="t"><b>${esc(c.name)}</b><span>${esc(c.tags[0] || "")}</span></div>
+    </button>`).join("") : `<p class="empty">該当するキャラがいません。検索語やタグを変えてみてください。</p>`;
+}
+$("#grid").onclick = e => { const b = e.target.closest(".card"); if (b) openProf(b.dataset.id); };
+
+/* ---- profile ---- */
+function openProf(id) {
+  const c = CHARS.find(x => x.id === id); if (!c) return;
+  curId = id;
+  editingId = id;
+  setColor(c);
+  $("#hero").innerHTML = art(c);
+  $("#hId").textContent = c.kana;
+  $("#hName").textContent = c.name;
+  $("#hCopy").textContent = c.copy;
+  $("#t-profile").innerHTML = `<dl>${Object.entries(c.profile).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
+    <div class="tagrow">${c.tags.map(t => `<span>${esc(t)}</span>`).join("")}</div>`;
+  $("#t-status").innerHTML = statusHTML(c);
+  document.querySelector('#tabs [data-t="status"]').style.display = (c.iachara || EDIT) ? "" : "none";
+  $("#storyText").textContent = c.story || "ストーリーはまだ登録されていません。";
+  $("#galBox").innerHTML = c.gallery.length ? c.gallery.map(s => `<img src="${esc(s)}" alt="" loading="lazy">`).join("") : `<p class="empty" style="grid-column:1/-1">ギャラリーはまだありません。</p>`;
+  $("#t-links").innerHTML = c.links.length ? c.links.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("") : `<p class="empty">リンクはまだありません。</p>`;
+  tab("profile");
+  $("#prof").classList.add("on");
+  $("#prof").scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  if (location.hash !== "#char/" + id) history.replaceState(null, "", "#char/" + id);
+}
+function getD(c) {
+  try { const v = localStorage.getItem("iachara:" + c.id); if (v) return JSON.parse(v); } catch (_) {}
+  return c.iachara;
+}
+function parseIachara(text, prev) {
+  const d = JSON.parse(JSON.stringify(prev || {}));
+  let hit = 0;
+  const url = text.match(/https?:\/\/iachara\.com\/view\/\d+/); if (url) { d.url = url[0]; }
+  const num = x => Math.min(999, +x);
+  d.abilities = d.abilities || {};
+  for (const k of ["STR","CON","POW","DEX","APP","SIZ","INT","EDU"]) {
+    const m = text.match(new RegExp(k + "[^0-9A-Za-z]{0,6}(\\d{1,3})"));
+    if (m) { d.abilities[k] = num(m[1]); hit++; }
+  }
+  d.bars = d.bars || {};
+  for (const k of ["HP","MP","SAN"]) {
+    const m = text.match(new RegExp(k + "[^0-9A-Za-z]{0,6}(\\d{1,3})\\s*[/／]\\s*(\\d{1,3})")) ||
+              text.match(new RegExp(k + "[^0-9A-Za-z]{0,6}(\\d{1,3})"));
+    if (m) { d.bars[k] = [num(m[1]), num(m[2] || m[1])]; hit++; }
+  }
+  const skip = /^(STR|CON|POW|DEX|APP|SIZ|INT|EDU|HP|MP|SAN|SAN値|DB|ダメージボーナス|アイデア|幸運|知識|年齢|身長|体重)$/;
+  const sk = {};
+  text.split(/\r?\n/).forEach(line => {
+    const m = line.trim().match(/^([^\d\s:：/／%％]{1,12})[\s:：\t]+(\d{1,3})\s*[%％]?$/);
+    if (m && !skip.test(m[1])) sk[m[1]] = +m[2];
+  });
+  const top = Object.entries(sk).sort((x, y) => y[1] - x[1]).slice(0, 12);
+  if (top.length) { d.skills = Object.fromEntries(top); hit++; }
+  if (!hit) return null;
+  d.updated = new Date().toISOString().slice(0, 10);
+  return d;
+}
+function statusHTML(c, msg = "") {
+  const d = getD(c);
+  if (!d && !EDIT) return "";
+  const bars = Object.entries(d?.bars || {}).map(([k, [n, m]]) =>
+    `<div class="bar"><b>${esc(k)}<span>${+n} / ${+m}</span></b><i><u style="width:${m ? Math.min(100, n / m * 100) : 0}%"></u></i></div>`).join("");
+  const ab = Object.entries(d?.abilities || {}).map(([k, v]) => `<div><small>${esc(k)}</small><b>${+v}</b></div>`).join("");
+  const sk = Object.entries(d?.skills || {}).map(([k, v]) => `<span>${esc(k)}</span><span>${+v}</span>`).join("");
+  const body = d ? `${d.updated ? `<p class="sync">最終更新 ${esc(d.updated)}</p>` : ""}
+    <div class="bars">${bars}</div><div class="abil">${ab}</div><div class="skills">${sk}</div>
+    ${d.url ? `<a class="btnlink" href="${esc(d.url)}" target="_blank" rel="noopener">いあきゃらで全体を見る</a>` : ""}`
+    : `<p class="empty">ステータスはまだ登録されていません。</p>`;
+  const ed = EDIT ? `<details class="ed" ${d ? "" : "open"}><summary>貼り付けで更新</summary>
+    <textarea id="paste" rows="6" placeholder="いあきゃらの画面の文字をコピーして貼り付け（URLやタイトル行も一緒でOK）"></textarea>
+    <div class="row"><button class="chip" id="doParse">読み取って更新</button><button class="chip" id="doCopy">公開用データをコピー</button></div>
+    <p class="sync" id="msg">${esc(msg)}</p></details>` : "";
+  return body + ed;
+}
+$("#t-status").addEventListener("click", async e => {
+  const c = CHARS.find(x => x.id === curId); if (!c) return;
+  if (e.target.id === "doParse") {
+    const d = parseIachara($("#paste").value, getD(c));
+    if (!d) { $("#msg").textContent = "数値を読み取れませんでした。いあきゃらの画面の文字を全選択してコピーし、そのまま貼ってください。"; return; }
+    let saved = true;
+    try { localStorage.setItem("iachara:" + c.id, JSON.stringify(d)); } catch (_) { saved = false; }
+    $("#t-status").innerHTML = statusHTML(c, saved ? "更新しました。この端末のブラウザに保存されています。" : "表示のみ更新しました（この端末には保存できませんでした）。");
+    document.querySelector("#t-status details").open = true;
+  }
+  if (e.target.id === "doCopy") {
+    const d = getD(c);
+    try { await navigator.clipboard.writeText("iachara: " + JSON.stringify(d, null, 2) + ","); $("#msg").textContent = "コピーしました。index.html の該当キャラのデータに貼り付けて公開すると、他の人にも反映されます。"; }
+    catch (_) { $("#msg").textContent = "コピーできませんでした。"; }
+  }
+});
+function closeProf() {
+  $("#prof").classList.remove("on");
+  document.body.style.overflow = "";
+  if (location.hash.startsWith("#char/")) history.replaceState(null, "", location.pathname);
+  const active = document.querySelector("#nav button.on")?.dataset.v;
+  if (active === "select") setColor(CHARS[cur]);
+}
+$("#close").onclick = closeProf;
+function tab(t) {
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "t-" + t));
+}
+$("#tabs").onclick = e => { const b = e.target.closest("button"); if (b) tab(b.dataset.t); };
+
+/* ---- 時間帯・セリフ ---- */
+let editingId = null, edDraft = null, sayTimer;
+const period = () => { const h = new Date().getHours(); return h >= 5 && h < 11 ? "morning" : h < 17 ? "day" : h < 22 ? "evening" : "night"; };
+const DEF_GREET = { morning: "おはよう。今日もよろしくね。", day: "こんにちは。", evening: "おつかれさま。", night: "こんばんは。そろそろ休もうか。" };
+const WHEN = { "朝": "morning", "昼": "day", "夕": "evening", "夜": "night" };
+const greetOf = c => (c.greet && c.greet[period()]) || DEF_GREET[period()];
+const lineOf = c => {
+  const pool = (c.lines || []).filter(l => !l.when || l.when === period());
+  return pool.length ? pool[Math.floor(Math.random() * pool.length)].t : greetOf(c);
+};
+function say(t) {
+  const e = $("#say"); e.textContent = t; e.classList.add("on");
+  clearTimeout(sayTimer); sayTimer = setTimeout(() => e.classList.remove("on"), 4500);
+}
+$("#stage").addEventListener("click", () => say(lineOf(CHARS[cur])));
+
+/* ---- 管理者（GitHub連携） ---- */
+let BASE = [];
+let owner = localStorage.getItem("me") === "1";
+(() => {
+  const q = new URLSearchParams(location.search).get("me");
+  if (q === "off") { localStorage.removeItem("me"); owner = false; }
+  else if (q !== null) { localStorage.setItem("me", "1"); owner = true; }
+  if (q !== null) history.replaceState(null, "", location.pathname + location.hash);
+})();
+function ownerUI() {
+  $("#edBtn").hidden = !owner;
+  $("#addWrap").innerHTML = owner ? '<button class="btn fill" id="add">＋ キャラを追加</button>' : "";
+  $("#owner").innerHTML = owner
+    ? '<p class="hint" style="margin-bottom:10px">この端末は編集モードです。編集内容はこの端末にだけ保存され、ほかの人には見えません。</p><div class="row" style="margin-top:0"><button class="btn" id="export">書き出し（コピー）</button><button class="btn" id="meOff">編集モードを解除</button></div>'
+    : "";
+}
+async function persist() {
+  try { localStorage.setItem("chars", JSON.stringify(CHARS)); return true; } catch { return false; }
+}
+function refreshAll() {
+  cur = Math.max(0, Math.min(cur, CHARS.length - 1));
+  renderFilters(); renderGrid(); render();
+}
+const linesToText = c => (c.lines || []).map(l => (l.when ? Object.keys(WHEN).find(k => WHEN[k] === l.when) + "|" : "") + l.t).join("\n");
+const textToLines = t => t.split("\n").map(s => s.trim()).filter(Boolean).map(s => {
+  const m = s.match(/^([朝昼夕夜])[|｜](.+)$/); return m ? { t: m[2], when: WHEN[m[1]] } : { t: s };
+});
+function openEd(c) {
+  const isNew = !c;
+  c = c || { id: "c" + Date.now().toString(36), name: "", kana: "", copy: "", color: "#7ee0c3", image: "", tags: [], profile: {}, story: "", gallery: [], links: [], lines: [], greet: {} };
+  edDraft = structuredClone(c); edDraft._new = isNew;
+  const g = c.greet || {};
+  $("#ed").innerHTML = `<h1>${isNew ? "キャラを追加" : "編集：" + esc(c.name)}</h1>
+  <label>画像（GIF・APNGも可）</label><input type="file" id="fImg" accept="image/*"><div class="hint" id="imgNote">${c.image ? "設定済み" : "未設定"}</div>
+  <label>名前</label><input id="fName" value="${esc(c.name)}">
+  <label>よみ・英字表記</label><input id="fKana" value="${esc(c.kana)}">
+  <label>キャッチコピー</label><input id="fCopy" value="${esc(c.copy)}">
+  <label>イメージカラー</label><input type="color" id="fColor" value="${esc(c.color)}">
+  <label>タグ（カンマ区切り）</label><input id="fTags" value="${esc(c.tags.join(","))}">
+  <label>プロフィール（「項目: 内容」を1行ずつ）</label><textarea id="fProf">${esc(Object.entries(c.profile).map(([k, v]) => k + ": " + v).join("\n"))}</textarea>
+  <label>ストーリー</label><textarea id="fStory">${esc(c.story)}</textarea>
+  <label>セリフ（1行に1つ。頭に「朝|」「昼|」「夕|」「夜|」を付けると時間帯を限定）</label><textarea id="fLines">${esc(linesToText(c))}</textarea>
+  <label>挨拶（空欄なら標準の挨拶）</label>
+  <input id="gMorning" placeholder="朝（5〜10時）" value="${esc(g.morning || "")}">
+  <input id="gDay" placeholder="昼（11〜16時）" value="${esc(g.day || "")}">
+  <input id="gEvening" placeholder="夕（17〜21時）" value="${esc(g.evening || "")}">
+  <input id="gNight" placeholder="夜（22〜4時）" value="${esc(g.night || "")}">
+  <div class="row"><button class="btn fill" id="edSave">保存</button><button class="btn" id="edCancel">キャンセル</button>${isNew ? "" : '<button class="btn del" id="edDel">削除</button>'}</div>
+  <p class="hint" id="msg" style="margin-top:12px"></p>`;
+  $("#ed").classList.add("on"); $("#ed").scrollTop = 0;
+}
+const closeEd = () => $("#ed").classList.remove("on");
+
+document.addEventListener("click", async e => {
+  const id = e.target.id, msg = t => { const m = $("#msg"); if (m) m.textContent = t; };
+  if (id === "meOff") { localStorage.removeItem("me"); owner = false; CHARS = BASE.slice(); refreshAll(); ownerUI(); }
+  if (id === "export") {
+    try { await navigator.clipboard.writeText(JSON.stringify(CHARS, null, 2)); alert("コピーしました。GitHubの data.json に貼り付けると、ほかの人にも公開されます。"); }
+    catch { alert("コピーできませんでした。"); }
+  }
+  if (id === "edBtn") openEd(CHARS.find(c => c.id === editingId));
+  if (id === "add") openEd(null);
+  if (id === "edCancel") closeEd();
+  if (id === "edDel") {
+    if (!confirm("このキャラを削除しますか？")) return;
+    CHARS = CHARS.filter(c => c.id !== edDraft.id); msg("保存中…");
+    if (!await persist()) return msg("保存に失敗しました。画像が大きすぎるかもしれません。");
+    closeEd(); closeProf(); refreshAll();
+  }
+  if (id === "edSave") {
+    const d = edDraft, v = k => $("#" + k).value.trim(), prof = {};
+    $("#fProf").value.split("\n").forEach(l => { const i = l.search(/[:：]/); if (i > 0) prof[l.slice(0, i).trim()] = l.slice(i + 1).trim(); });
+    if (!v("fName")) return msg("名前を入力してください。");
+    Object.assign(d, { name: v("fName"), kana: v("fKana"), copy: v("fCopy"), color: $("#fColor").value,
+      tags: v("fTags").split(/[,、]/).map(s => s.trim()).filter(Boolean), profile: prof, story: $("#fStory").value,
+      lines: textToLines($("#fLines").value), greet: { morning: v("gMorning"), day: v("gDay"), evening: v("gEvening"), night: v("gNight") } });
+    const isNew = d._new; delete d._new;
+    const i = CHARS.findIndex(c => c.id === d.id); i >= 0 ? CHARS[i] = d : CHARS.push(d);
+    msg("保存中…");
+    if (!await persist()) { refreshAll(); return msg("保存に失敗しました。画像が大きすぎるかもしれません。"); }
+    closeEd(); refreshAll();
+    if (!isNew && $("#prof").classList.contains("on")) openProf(d.id);
+  }
+});
+document.addEventListener("change", async e => {
+  if (e.target.id !== "fImg" || !e.target.files[0]) return;
+  const f = e.target.files[0];
+  const url = await new Promise(res => { const r = new FileReader(); r.onload = () => res(r.result); r.readAsDataURL(f); });
+  if (f.type === "image/gif" && f.size < 1.5e6) edDraft.image = url;
+  else {
+    const img = await new Promise(res => { const i = new Image(); i.onload = () => res(i); i.src = url; });
+    const k = Math.min(1, 900 / Math.max(img.width, img.height));
+    const cv = document.createElement("canvas"); cv.width = img.width * k; cv.height = img.height * k;
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    edDraft.image = cv.toDataURL("image/webp", .85);
+  }
+  $("#imgNote").textContent = "画像を設定しました（保存すると反映されます）";
+});
+
+/* ---- init ---- */
+(async function start() {
+  try {
+    const r = await fetch("data.json?" + Date.now());
+    if (r.ok) { const d = await r.json(); if (Array.isArray(d) && d.length) CHARS = d; }
+  } catch {}
+  BASE = CHARS.slice();
+  if (owner) { try { const l = JSON.parse(localStorage.getItem("chars")); if (Array.isArray(l) && l.length) CHARS = l; } catch {} }
+  $("#creatorLinks").innerHTML = SITE.creatorLinks.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("");
+  renderFilters(); renderGrid(); render(); say(greetOf(CHARS[cur]));
+  const m = location.hash.match(/^#char\/(.+)$/);
+  if (m) { const i = CHARS.findIndex(c => c.id === m[1]); if (i >= 0) { cur = i; render(); openProf(m[1]); } }
+  ownerUI();
+})();
+</script>
+</body>
+</html>
