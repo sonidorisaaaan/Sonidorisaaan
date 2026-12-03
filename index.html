@@ -5,10 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#141517">
 <title>マイキャラアーカイブ</title>
+<meta name="description" content="オリジナルキャラクターのプロフィール・ステータス・通過シナリオを収録した、ゲームUI風のキャラクターアーカイブ。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="マイキャラアーカイブ">
+<meta property="og:description" content="オリジナルキャラクターと、彼らが生きる世界を収録したアーカイブ。">
+<meta property="og:image" content="https://ユーザー名.github.io/assets/ogp.jpg">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=Bebas+Neue&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#141517;--panel:#1d1f23;--line:#33363c;--text:#eceae4;--sub:#9a9ca3;--accent:#7ee0c3;--c:var(--accent)}
+:root{--bg:#141517;--panel:#1d1f23;--line:#33363c;--text:#eceae4;--sub:#9a9ca3;--accent:#a3bdb3;--c:var(--accent);--s:color-mix(in srgb,var(--c) 50%,#1c1b20)}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{background:var(--bg);color:var(--text);font-family:"Zen Kaku Gothic New",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-x:hidden}
@@ -21,10 +27,10 @@ nav button.on{color:var(--c);box-shadow:inset 0 2px var(--c)}
 main{padding-bottom:70px}
 
 /* SELECT */
-#select{position:relative;height:100vh;height:100dvh;overflow:hidden;padding-bottom:60px;background:linear-gradient(112deg,color-mix(in srgb,var(--c) 14%,#121116) 0 46%,var(--c) 46% 74%,#e8e3dc 74%)}
+#select{position:relative;height:100vh;height:100dvh;overflow:hidden;padding-bottom:60px;background:linear-gradient(112deg,color-mix(in srgb,var(--c) 10%,#121116) 0 46%,var(--s) 46% 74%,#c9c5be 74%)}
 .bgname{position:absolute;left:16px;top:84px;z-index:1;pointer-events:none;font:900 min(15vw,150px)/.92 "Zen Kaku Gothic New",sans-serif;letter-spacing:-.04em}
-.bgname b{display:block;color:#fff;word-break:break-all}
-.bgname i{display:block;font-style:normal;color:transparent;-webkit-text-stroke:2px #fff;word-break:break-all}
+.bgname b{display:block;color:#ecebe6;word-break:break-all}
+.bgname i{display:block;font-style:normal;color:transparent;-webkit-text-stroke:2px #ecebe699;word-break:break-all}
 .stage{position:absolute;inset:60px 0 60px;z-index:2;display:flex;align-items:flex-end;justify-content:center;touch-action:pan-y}
 .stage img,.ph{max-height:78%;max-width:92%;filter:drop-shadow(0 18px 24px #0009);transition:opacity .25s,transform .25s}
 .ph{aspect-ratio:3/5;height:70%;display:grid;place-items:center;font:900 30vw/1 "Zen Kaku Gothic New";color:var(--c);background:linear-gradient(#ffffff0a,#ffffff00);border:1px dashed var(--c);border-radius:6px}
@@ -75,6 +81,30 @@ main{padding-bottom:70px}
 #prof.on .hero .upbox{animation:riseS .5s .2s both}
 @media(min-width:800px){.th2.on{transform:skewX(-8deg) translateX(-16px) scale(1.04)}.th2:hover{transform:skewX(-8deg) translateX(-8px)}}
 
+.cp{display:none;font-size:13px;color:var(--sub);margin-top:6px}
+.grid.detail{grid-template-columns:1fr}
+.grid.detail .card{display:flex}
+.grid.detail .card .th{width:110px;flex:none;aspect-ratio:auto}
+.grid.detail .card .th .up{aspect-ratio:1}
+.grid.detail .cp{display:block}
+.grid.detail .card .t{align-self:center}
+#top{display:none}
+.nomotion *,.nomotion *::before{animation:none!important;transition:none!important}
+@media(min-width:800px){
+ #top{display:flex;align-items:center;gap:6px;position:fixed;top:0;left:0;right:0;height:56px;padding:0 16px;background:#141517;border-bottom:1px solid var(--line);z-index:8}
+ #top .logo{font:24px "Bebas Neue",sans-serif;letter-spacing:.04em;margin-right:auto;color:var(--text);text-decoration:none;line-height:1}
+ #top .logo small{display:block;font:9px "Bebas Neue",sans-serif;letter-spacing:.3em;color:var(--sub);margin-top:2px}
+ #topnav{display:flex;gap:4px;margin-right:auto}
+ #topnav button{padding:6px 18px;font-size:14px;text-align:left;color:var(--sub);transform:skewX(-12deg)}
+ #topnav button.on{background:var(--c);color:#111}
+ #topnav small{display:block;font-size:9px;letter-spacing:.2em}
+ #topnav i{font-style:normal;font-size:10px;margin-right:8px;opacity:.7}
+ #top .tbtn{padding:9px 14px;border:1px solid var(--line);font-size:12px;color:var(--text);letter-spacing:.08em}
+ #nav{display:none}
+ main{padding-top:56px;padding-bottom:0}
+ #select{height:calc(100dvh - 56px)}
+}
+
 /* LIST */
 .wrap{padding:20px 16px 90px;max-width:900px;margin:0 auto}
 h1{font-size:24px;font-weight:900;margin-bottom:14px}
@@ -93,7 +123,7 @@ input[type=search]{flex:1 1 160px;padding:10px 14px;border-radius:99px;border:1p
 /* PROFILE */
 #prof{position:fixed;inset:0;background:var(--bg);z-index:10;overflow-y:auto;transform:translateY(100%);transition:transform .35s;padding-bottom:40px}
 #prof.on{transform:none}
-.hero{display:flex;gap:10px;height:54vh;min-height:300px;padding:calc(env(safe-area-inset-top) + 56px) 12px 0;background:linear-gradient(115deg,color-mix(in srgb,var(--c) 14%,#121116) 0 40%,var(--c) 40% 100%);overflow:hidden;align-items:flex-end}
+.hero{display:flex;gap:10px;height:54vh;min-height:300px;padding:calc(env(safe-area-inset-top) + 56px) 12px 0;background:linear-gradient(115deg,color-mix(in srgb,var(--c) 10%,#121116) 0 40%,var(--s) 40% 100%);overflow:hidden;align-items:flex-end}
 .hero .full{flex:1.1;height:100%;min-width:0;display:flex;align-items:flex-end;justify-content:center}
 .hero .full img{max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 10px 18px #0007)}
 .hero .full .ph{height:90%;font-size:90px}
@@ -153,6 +183,16 @@ dt{color:var(--sub)}
 </head>
 <body>
 
+<header id="top">
+  <a class="logo" id="logo" href="#">CAST//SIGNAL<small>YOUR ORIGINAL UNIVERSE</small></a>
+  <div id="topnav">
+    <button data-v="select" class="on"><i>01</i>キャラ選択<small>SELECT</small></button>
+    <button data-v="list"><i>02</i>キャラ一覧<small>ALL CAST</small></button>
+    <button data-v="about"><i>03</i>サイト案内<small>ABOUT</small></button>
+  </div>
+  <button class="tbtn" id="hdrBgm">AUDIO / STANDBY</button>
+  <button class="tbtn mbtn"></button>
+</header>
 <main>
   <section class="view on" id="select">
     <div class="bgname" id="bgname"></div>
@@ -166,7 +206,7 @@ dt{color:var(--sub)}
       <h2 id="pName"></h2>
       <p class="vl">▲ VOICE LINE</p>
       <p id="say" aria-live="polite"></p>
-      <div class="row"><button class="btn fill" id="pOpen">CHARACTER PROFILE ↗</button><button class="btn" id="bgmBtn">♪ BGM OFF</button></div>
+      <div class="row"><button class="btn fill" id="pOpen">CHARACTER PROFILE ↗</button><button class="btn" id="bgmBtn">♪ BGM OFF</button><button class="btn" id="toList">▦ ALL CAST ↗</button></div>
     </div>
     <div class="wipe" id="wipe"></div>
     <audio id="bgm" loop></audio>
@@ -176,6 +216,8 @@ dt{color:var(--sub)}
     <div class="wrap">
       <h1>キャラ一覧</h1>
       <div id="addWrap" style="margin-bottom:14px"></div>
+      <p class="hint" id="count"></p>
+      <div class="tools" id="modes" style="margin:8px 0 12px"><button class="chip on" data-m="gallery">▦ GALLERY</button><button class="chip" data-m="detail">≡ DETAIL</button></div>
       <div class="tools">
         <input type="search" id="q" placeholder="名前・タグで検索">
         <div id="filters" class="tools" style="margin:0"></div>
@@ -187,9 +229,10 @@ dt{color:var(--sub)}
   <section class="view" id="about">
     <div class="wrap about">
       <h1>このサイトについて</h1>
-      <p>ここは自作キャラクターを保管するアーカイブです。</p>
-      <p>画像の無断転載・自作発言はご遠慮ください。二次創作は事前にルールを確認のうえ、お願いします。</p>
+      <div id="aboutBody"></div>
+      <h2 style="margin:22px 0 10px">FIND ME ONLINE.</h2>
       <div class="links" id="creatorLinks"></div>
+      <div style="margin-top:20px"><button class="btn mbtn"></button></div>
       <div id="owner" style="margin-top:28px"></div>
     </div>
   </section>
@@ -200,7 +243,7 @@ dt{color:var(--sub)}
   <button class="edbtn" id="edBtn" hidden>編集</button>
   <div class="hero" id="hero"></div>
   <div class="tools" id="diffRow" style="padding:12px 20px 0;margin:0"></div>
-  <div class="head"><small id="hId"></small><h2 id="hName"></h2><p id="hCopy"></p></div>
+  <div class="head"><small id="hId"></small><h2 id="hName"></h2><p id="hCopy"></p><div class="tools" style="margin:12px 0 0"><button class="chip" id="pPrev">← PREV</button><button class="chip" id="pNext">NEXT →</button></div></div>
   <div class="tabs" id="tabs">
     <button data-t="profile" class="on">プロフィール</button>
     <button data-t="stats">ステータス</button>
@@ -224,6 +267,13 @@ dt{color:var(--sub)}
 <script>
 /* ========== ここだけ編集すればキャラを追加できます ========== */
 const SITE = {
+  intro: "ここは自作キャラクターと、彼らが生きる世界を収録したアーカイブです。",
+  hashtag: "#キャラ受信中",              // 空欄にすると非表示
+  hashtagNote: "ファンアートや感想など、作品にまつわる投稿を受信中！",
+  policy: [
+    { title: "画像について", text: "画像の無断転載・自作発言はご遠慮ください。" },
+    { title: "二次創作・ファンアート", text: "二次創作は歓迎です。事前に利用ルールを確認のうえ、お願いします。" }
+  ],
   creatorLinks: [
     { label: "X（Twitter）", url: "https://x.com/" }
   ]
@@ -284,16 +334,18 @@ let cur = 0, filter = "すべて";
 const art = (c, cls = "") => c.image
   ? `<img class="${cls}" src="${esc(c.image)}" alt="${esc(c.name)}のイラスト">`
   : `<div class="ph ${cls}">${esc(c.name[0])}</div>`;
-const setColor = c => document.documentElement.style.setProperty("--c", c.color);
+const mute = h => { const n = parseInt(h.slice(1), 16), g = [138, 136, 142]; return "#" + [n >> 16 & 255, n >> 8 & 255, n & 255].map((v, i) => Math.round(v * .6 + g[i] * .4).toString(16).padStart(2, "0")).join(""); };
+const setColor = c => document.documentElement.style.setProperty("--c", mute(c.color));
 
 /* ---- views ---- */
 function show(v) {
   document.querySelectorAll(".view").forEach(e => e.classList.toggle("on", e.id === v));
-  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
+  document.querySelectorAll("#nav button,#topnav button").forEach(b => b.classList.toggle("on", b.dataset.v === v));
   if (v === "select") setColor(CHARS[cur]); else document.documentElement.style.setProperty("--c", "var(--accent)");
   scrollTo(0, 0);
+  if (!location.hash.startsWith("#char/")) history.replaceState(null, "", v === "select" ? location.pathname : "#" + v);
 }
-$("#nav").onclick = e => { const b = e.target.closest("button"); if (b) { closeProf(); location.hash = ""; show(b.dataset.v); } };
+document.querySelectorAll("#nav,#topnav").forEach(n => n.onclick = e => { const b = e.target.closest("button"); if (b) { closeProf(); show(b.dataset.v); } });
 
 /* ---- select ---- */
 const en = c => (c.kana || c.name).toUpperCase();
@@ -301,7 +353,7 @@ let rt = 0, thumbsSig = "";
 function render(dir = 0) {
   const sel = $("#select"), c = CHARS[cur], idx = cur, t = ++rt;
   sel.style.setProperty("--dir", dir || 1);
-  if (dir) { const w = $("#wipe"); w.style.background = c.color; w.classList.remove("on"); void w.offsetWidth; w.classList.add("on"); }
+  if (dir) { const w = $("#wipe"); w.style.background = `color-mix(in srgb,${mute(c.color)} 55%,#1c1b20)`; w.classList.remove("on"); void w.offsetWidth; w.classList.add("on"); }
   const apply = () => {
     const n = String(idx + 1).padStart(2, "0");
     setColor(c);
@@ -311,7 +363,7 @@ function render(dir = 0) {
     $("#pName").textContent = c.name;
     $("#badge").innerHTML = `<span>FILE</span>${n}`;
     const sig = CHARS.map(x => x.id + x.color + (x.face || "").length).join();
-    if (sig !== thumbsSig) { thumbsSig = sig; $("#thumbs").innerHTML = CHARS.map((x, i) => `<button class="th2" data-i="${i}" style="--c:${x.color}">${upArt(x, x.face, x.image)}<b>${esc(x.name)}</b></button>`).join(""); }
+    if (sig !== thumbsSig) { thumbsSig = sig; $("#thumbs").innerHTML = CHARS.map((x, i) => `<button class="th2" data-i="${i}" style="--c:${mute(x.color)}">${upArt(x, x.face, x.image)}<b>${esc(x.name)}</b></button>`).join(""); }
     [...$("#thumbs").children].forEach((b, i) => b.classList.toggle("on", i === idx));
     $("#thumbs").children[idx]?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "smooth" });
     sel.classList.remove("anim"); void sel.offsetWidth; sel.classList.add("anim");
@@ -333,7 +385,7 @@ $("#stage").addEventListener("touchend", e => {
 addEventListener("keydown", e => {
   if (e.key === "Escape") closeProf();
   if (!$("#prof").classList.contains("on") && $("#select").classList.contains("on")) {
-    if (e.key === "ArrowLeft") go(-1); if (e.key === "ArrowRight") go(1);
+    if (e.key === "ArrowLeft" || e.key === "ArrowUp") go(-1); if (e.key === "ArrowRight" || e.key === "ArrowDown") go(1);
   }
 });
 
@@ -349,10 +401,12 @@ function renderGrid() {
   const list = CHARS.filter(c =>
     (filter === "すべて" || c.tags.includes(filter)) &&
     (!q || (c.name + c.kana + c.tags.join("")).toLowerCase().includes(q)));
+  $("#count").textContent = String(list.length).padStart(2, "0") + " FILES MATCH";
+  $("#grid").className = "grid " + viewMode;
   $("#grid").innerHTML = list.length ? list.map(c => `
-    <button class="card" data-id="${c.id}" style="--c:${c.color}">
+    <button class="card" data-id="${c.id}" style="--c:${mute(c.color)}">
       <div class="th">${upArt(c, c.face, c.image)}</div>
-      <div class="t"><b>${esc(c.name)}</b><span>${esc(c.tags[0] || "")}</span></div>
+      <div class="t"><b>${esc(c.name)}</b><span>${esc(c.tags[0] || "")}</span><p class="cp">${esc(c.copy || "")}</p></div>
     </button>`).join("") : `<p class="empty">該当するキャラがいません。検索語やタグを変えてみてください。</p>`;
 }
 $("#grid").onclick = e => { const b = e.target.closest(".card"); if (b) openProf(b.dataset.id); };
@@ -363,7 +417,7 @@ function openProf(id) {
   editingId = id; diffIdx = 0;
   setColor(c);
   heroDraw(c);
-  $("#hId").textContent = c.kana;
+  $("#hId").textContent = `FILE #${String(CHARS.indexOf(c) + 1).padStart(3, "0")} / ${c.kana}`;
   $("#hName").textContent = c.name;
   $("#hCopy").textContent = c.copy;
   $("#t-profile").innerHTML = `<dl>${Object.entries(c.profile).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>
@@ -406,7 +460,7 @@ const lineOf = c => {
 let tw;
 function say(t) {
   const e = $("#say"); clearInterval(tw);
-  if (matchMedia("(prefers-reduced-motion:reduce)").matches) { e.textContent = t; return; }
+  if (!motion || matchMedia("(prefers-reduced-motion:reduce)").matches) { e.textContent = t; return; }
   let i = 0; e.textContent = "";
   tw = setInterval(() => { e.textContent = t.slice(0, ++i); if (i >= t.length) clearInterval(tw); }, 28);
 }
@@ -524,12 +578,13 @@ $("#diffRow").onclick = e => { const b = e.target.closest(".chip"); if (b) { dif
 $("#thumbs").onclick = e => { const b = e.target.closest(".th2"); if (!b) return; const i = +b.dataset.i; if (i !== cur) { const d = i > cur ? 1 : -1; cur = i; render(d); setTimeout(() => say(greetOf(CHARS[cur])), 300); } };
 let bgmOn = false;
 function playBgm() {
+  bgmUI();
   const a = $("#bgm"), c = CHARS[cur];
   if (!bgmOn || !c?.bgm) { a.pause(); return; }
   if (a.getAttribute("src") !== c.bgm) a.src = c.bgm;
   a.play().catch(() => {});
 }
-$("#bgmBtn").onclick = () => { bgmOn = !bgmOn; $("#bgmBtn").textContent = "♪ BGM " + (bgmOn ? "ON" : "OFF"); playBgm(); };
+$("#bgmBtn").onclick = $("#hdrBgm").onclick = () => { bgmOn = !bgmOn; playBgm(); };
 function drawDiffs() {
   $("#diffList").innerHTML = (edDraft.diffs || []).map((d, i) => `<div class="row" style="margin:4px 0;align-items:center"><span class="hint" style="flex:1">${esc(d.name)}</span><button type="button" class="btn del" data-d="${i}" style="padding:6px 14px">削除</button></div>`).join("");
 }
@@ -550,10 +605,25 @@ async function upPrev() {
   box.replaceChildren(cv);
 }
 $("#select").addEventListener("mousemove", e => {
+  if (!motion) return;
   const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
   $("#stage").style.translate = `${x * -16}px ${y * -8}px`;
   $("#bgname").style.translate = `${x * 22}px ${y * 10}px`;
 });
+let motion = localStorage.getItem("motion") !== "off", viewMode = "gallery";
+function motionUI() { document.body.classList.toggle("nomotion", !motion); document.querySelectorAll(".mbtn").forEach(b => b.textContent = "MOTION " + (motion ? "ON" : "OFF")); }
+function bgmUI() {
+  $("#bgmBtn").textContent = "♪ BGM " + (bgmOn ? "ON" : "OFF");
+  $("#hdrBgm").textContent = bgmOn ? "NOW PLAYING / " + (CHARS[cur]?.name || "") : "AUDIO / STANDBY";
+}
+function renderAbout() {
+  $("#aboutBody").innerHTML = `<p class="hint">THE WORLD BEHIND THE CHARACTERS</p><p style="margin:6px 0 18px;line-height:1.8">${esc(SITE.intro || "")}</p>`
+    + (SITE.hashtag ? `<div style="border:1px solid var(--line);padding:14px;margin-bottom:18px"><small class="hint">OPEN CHANNEL / SHARE YOUR SIGNAL</small><b style="display:block;font-size:20px;margin:4px 0">${esc(SITE.hashtag)}</b><p class="hint">${esc(SITE.hashtagNote || "")}</p><div class="row" style="margin-top:10px"><button class="btn" id="copyTag">COPY</button><a class="btn" href="https://x.com/search?q=${encodeURIComponent(SITE.hashtag)}&f=live" target="_blank" rel="noopener" style="text-decoration:none">VIEW ON X ↗</a></div></div>` : "")
+    + (SITE.policy || []).map((p, i) => `<details style="border-bottom:1px solid var(--line);padding:12px 0"><summary><small class="hint">0${i + 2} / </small><b>${esc(p.title)}</b></summary><p style="margin-top:10px;line-height:1.8">${esc(p.text)}</p></details>`).join("");
+}
+let wh = 0;
+$("#select").addEventListener("wheel", e => { if (Date.now() - wh < 600 || Math.abs(e.deltaY) < 20) return; wh = Date.now(); go(e.deltaY > 0 ? 1 : -1); }, { passive: true });
+$("#thumbs").addEventListener("wheel", e => e.stopPropagation(), { passive: true });
 const closeEd = () => $("#ed").classList.remove("on");
 
 document.addEventListener("click", async e => {
@@ -570,6 +640,17 @@ document.addEventListener("click", async e => {
   if (id === "export") {
     try { await navigator.clipboard.writeText(JSON.stringify(CHARS, null, 2)); alert("コピーしました。GitHubの data.json に貼り付けると、ほかの人にも公開されます。"); }
     catch { alert("コピーできませんでした。"); }
+  }
+  if (e.target.closest("#logo")) { e.preventDefault(); closeProf(); show("select"); return; }
+  if (e.target.closest(".mbtn")) { motion = !motion; localStorage.setItem("motion", motion ? "on" : "off"); motionUI(); }
+  const cd = e.target.closest(".card[data-id]"); if (cd && !e.target.closest("#grid")) openProf(cd.dataset.id);
+  const md = e.target.closest("#modes .chip");
+  if (md) { viewMode = md.dataset.m; document.querySelectorAll("#modes .chip").forEach(x => x.classList.toggle("on", x === md)); renderGrid(); }
+  if (id === "toList") show("list");
+  if (id === "copyTag") { try { await navigator.clipboard.writeText(SITE.hashtag); alert("コピーしました。"); } catch { alert("コピーできませんでした。"); } }
+  if (id === "pPrev" || id === "pNext") {
+    const i = CHARS.findIndex(c => c.id === editingId), j = (i + (id === "pNext" ? 1 : -1) + CHARS.length) % CHARS.length;
+    cur = j; render(); openProf(CHARS[j].id);
   }
   if (id === "tagMgr") openTags();
   if (id === "tagSave") {
@@ -634,7 +715,8 @@ document.addEventListener("change", async e => {
   BASE = CHARS.slice();
   if (owner) { try { const l = await kv("get", "chars"); if (Array.isArray(l) && l.length) CHARS = l; } catch {} }
   $("#creatorLinks").innerHTML = SITE.creatorLinks.map(l => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("");
-  renderFilters(); renderGrid(); render(); say(greetOf(CHARS[cur]));
+  motionUI(); renderAbout(); renderFilters(); renderGrid(); render(); say(greetOf(CHARS[cur]));
+  const hv = location.hash.slice(1); if (["list", "about"].includes(hv)) show(hv);
   const m = location.hash.match(/^#char\/(.+)$/);
   if (m) { const i = CHARS.findIndex(c => c.id === m[1]); if (i >= 0) { cur = i; render(); openProf(m[1]); } }
   ownerUI();
